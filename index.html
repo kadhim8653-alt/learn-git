@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitLingo - تعلم Git بمتعة</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background-color: #f7f7f7; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .app-container { background: white; width: 100%; max-width: 500px; border-radius: 20px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 25px; font-weight: bold; }
+        .hearts { color: #ff4b4b; font-size: 1.2rem; }
+        .xp { color: #ffc800; font-size: 1.2rem; }
+        .question { font-size: 1.3rem; font-weight: bold; color: #3c3c3c; margin-bottom: 20px; }
+        .option { display: block; width: 100%; padding: 15px; margin-bottom: 12px; border: 2px solid #e5e5e5; border-radius: 14px; background: white; font-size: 1.1rem; font-family: monospace; text-align: left; cursor: pointer; transition: 0.2s; }
+        .option:hover { background-color: #f0f8ff; border-color: #84d8ff; }
+        .option.selected { background-color: #ddf4ff; border-color: #1cb0f6; color: #1899d6; font-weight: bold; }
+        .check-btn { width: 100%; padding: 15px; background-color: #58cc02; color: white; border: none; border-radius: 14px; font-size: 1.2rem; font-weight: bold; cursor: pointer; margin-top: 15px; box-shadow: 0 4px 0 #58a700; }
+        .check-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #58a700; }
+        .feedback { margin-top: 20px; padding: 15px; border-radius: 12px; font-weight: bold; display: none; text-align: center; }
+        .correct { background-color: #d7ffb8; color: #58a700; }
+        .wrong { background-color: #ffdfe0; color: #ea2b2b; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <span class="xp">⚡ <span id="xp">0</span> XP</span>
+        <span>الدرس 1: البداية</span>
+        <span class="hearts">❤️ <span id="hearts">3</span></span>
+    </div>
+
+    <div class="question" id="question-text">ما هو الأمر المستخدم لإنشاء مستودع Git جديد في مجلدك؟</div>
+
+    <div id="options-container">
+        <button class="option" onclick="selectOption(this, 'git start')">git start</button>
+        <button class="option" onclick="selectOption(this, 'git init')">git init</button>
+        <button class="option" onclick="selectOption(this, 'git new')">git new</button>
+    </div>
+
+    <button class="check-btn" onclick="checkAnswer()">تحقق من الإجابة</button>
+
+    <div id="feedback" class="feedback"></div>
+</div>
+
+<script>
+    let selectedAnswer = "";
+    let xp = 0;
+    let hearts = 3;
+    const correctAnswer = "git init";
+
+    function selectOption(btn, answer) {
+        document.querySelectorAll('.option').forEach(el => el.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedAnswer = answer;
+    }
+
+    function checkAnswer() {
+        const feedback = document.getElementById('feedback');
+        if (!selectedAnswer) return;
+
+        feedback.style.display = "block";
+        if (selectedAnswer === correctAnswer) {
+            feedback.className = "feedback correct";
+            feedback.innerText = "🎉 إجابة صحيحة! أحسنت (+10 XP)";
+            xp += 10;
+            document.getElementById('xp').innerText = xp;
+        } else {
+            feedback.className = "feedback wrong";
+            feedback.innerText = "❌ خطأ! الإجابة الصحيحة هي: git init";
+            hearts = Math.max(0, hearts - 1);
+            document.getElementById('hearts').innerText = hearts;
+        }
+    }
+</script>
+
+</body>
+</html>
